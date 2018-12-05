@@ -382,11 +382,11 @@ html[data-theme='dark'] .theme-toggle-thumb {
 }
 
 .theme-toggle-moon {
-  color: var(--faint);
+  color: var(--muted);
 }
 
 html[data-theme='dark'] .theme-toggle-sun {
-  color: var(--faint);
+  color: var(--muted);
 }
 
 html[data-theme='dark'] .theme-toggle-moon {
