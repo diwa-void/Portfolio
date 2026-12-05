@@ -9,6 +9,41 @@
 
   document.documentElement.classList.add('js')
 
+  /* ----------------------------------------------------------------- theme */
+  function theme() {
+    var root = document.documentElement
+    var toggles = document.querySelectorAll('[data-theme-toggle]')
+    var meta = document.querySelector('meta[name="theme-color"]')
+
+    function current() {
+      return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+    }
+
+    function paint(name) {
+      var dark = name === 'dark'
+      root.setAttribute('data-theme', dark ? 'dark' : 'light')
+      Array.prototype.forEach.call(toggles, function (toggle) {
+        toggle.setAttribute('aria-checked', dark ? 'true' : 'false')
+        toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode')
+      })
+      if (meta) meta.setAttribute('content', dark ? '#121110' : '#f2efe9')
+    }
+
+    paint(current())
+
+    Array.prototype.forEach.call(toggles, function (toggle) {
+      toggle.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark'
+        try {
+          localStorage.setItem('theme', next)
+        } catch (error) {
+          /* private mode: the choice just will not persist */
+        }
+        paint(next)
+      })
+    })
+  }
+
   /* ------------------------------------------------------------ preloader */
   function preloader() {
     var el = document.querySelector('[data-preloader]')
@@ -192,6 +227,7 @@
     })
   }
 
+  theme()
   preloader()
   reveals()
   clock()

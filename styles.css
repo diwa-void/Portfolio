@@ -10,6 +10,13 @@
   --faint: #9c978d;
   --accent: #2f3bff;
 
+  /* Hairlines, softened text and the dark button hover, kept out of the
+     muted scale because they are not greys. */
+  --hairline: rgb(20 19 17 / 0.15);
+  --fg-soft: rgb(20 19 17 / 0.7);
+  --title-soft: rgb(20 19 17 / 0.6);
+  --fg-hover: #2b2925;
+
   --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --display: 'Bricolage Grotesque', 'Inter', ui-sans-serif, sans-serif;
 
@@ -18,6 +25,41 @@
   --r-image: 28px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The dark theme keeps the same warm greys, inverted. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121110;
+  --surface: #1a1917;
+  --surface-2: #24221f;
+  --line: #2f2c28;
+  --line-strong: #45413a;
+  --fg: #f1ede5;
+  --muted: #a8a29a;
+  --faint: #7b756c;
+  --accent: #8f96ff;
+  --hairline: rgb(241 237 229 / 0.18);
+  --fg-soft: rgb(241 237 229 / 0.72);
+  --title-soft: rgb(241 237 229 / 0.62);
+  --fg-hover: #d9d3c9;
+}
+
+/* The preloader is inverted against the page, so it needs its own dark fill
+   rather than the light theme's near-white. */
+html[data-theme='dark'] .preloader {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+html[data-theme='dark'] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.14;
+}
+
+html[data-theme='dark'] .blob {
+  filter: blur(78px);
+  opacity: 0.72;
 }
 
 /* -------------------------------------------------------------------- base */
@@ -46,6 +88,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+html,
+body {
+  transition: background-color 0.45s ease, color 0.45s ease;
 }
 
 body.is-locked {
@@ -273,6 +320,79 @@ html:not(.js) .preloader {
   }
 }
 
+/* ------------------------------------------------------------ theme switch */
+.theme-toggle {
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 58px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--fg);
+  transform: translateY(-50%);
+  transition: transform 0.4s var(--ease);
+}
+
+html[data-theme='dark'] .theme-toggle-thumb {
+  transform: translate(28px, -50%);
+}
+
+.theme-toggle-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  transition: color 0.3s;
+}
+
+.theme-toggle-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.theme-toggle-sun {
+  color: var(--bg);
+}
+
+.theme-toggle-moon {
+  color: var(--faint);
+}
+
+html[data-theme='dark'] .theme-toggle-sun {
+  color: var(--faint);
+}
+
+html[data-theme='dark'] .theme-toggle-moon {
+  color: var(--bg);
+}
+
 /* -------------------------------------------------------------------- hero */
 .hero {
   position: relative;
@@ -381,7 +501,7 @@ html:not(.js) .preloader {
 
 .hero-intro {
   margin-top: 40px;
-  border-top: 1px solid rgb(20 19 17 / 0.15);
+  border-top: 1px solid var(--hairline);
   padding-top: 24px;
 }
 
@@ -454,7 +574,7 @@ html.js .reveal.is-in {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: rgb(20 19 17 / 0.7);
+  color: var(--fg-soft);
   font-size: clamp(24px, 3.4vw, 36px);
   animation: marquee 30s linear infinite;
 }
@@ -683,7 +803,7 @@ html.js .reveal.is-in {
 .service-title {
   flex: 1;
   font-size: clamp(26px, 3.2vw, 44px);
-  color: rgb(20 19 17 / 0.6);
+  color: var(--title-soft);
   transition: color 0.3s;
 }
 
@@ -780,7 +900,7 @@ html.js .reveal.is-in {
 }
 
 .mail-button:hover {
-  background: #2b2925;
+  background: var(--fg-hover);
 }
 
 .contact-form {

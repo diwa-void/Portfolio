@@ -3,8 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f2efe9" />
+    <script>
+      /* Applied before the first paint so the saved theme never flashes. */
+      try {
+        var savedTheme = localStorage.getItem('theme')
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      } catch (error) {}
+    </script>
     <title>About — DIWAKAR S</title>
     <meta name="description" content="Second-year B.E. Computer Science student at Sri Venkateswara College of Engineering, Sriperumbudur. Builder of TESSERACT." />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -23,6 +32,17 @@
           <a class="link-draw is-active" href="about.html">About</a>
           <a class="link-draw" href="mailto:thisisyourdiwa@gmail.com">Contact</a>
           <span class="nav-clock">Sriperumbudur <span data-clock></span></span>
+          <button class="theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Switch to dark mode">
+            <span class="theme-toggle-track" aria-hidden="true">
+              <span class="theme-toggle-icon theme-toggle-sun">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6" /></svg>
+              </span>
+              <span class="theme-toggle-icon theme-toggle-moon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2Z" /></svg>
+              </span>
+              <span class="theme-toggle-thumb"></span>
+            </span>
+          </button>
         </nav>
       </div>
     </header>
