@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2efe9" />
+    <title>About — Diwakar S</title>
+    <meta name="description" content="Second-year B.E. Computer Science student at Sri Venkateswara College of Engineering, Sriperumbudur. Builder of TESSERACT." />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header class="nav" data-nav>
+      <div class="wrap nav-inner">
+        <a class="nav-name" href="index.html">Diwakar S</a>
+        <nav class="nav-links">
+          <a class="link-draw" href="index.html#work">Work</a>
+          <a class="link-draw is-active" href="about.html">About</a>
+          <a class="link-draw" href="mailto:thisisyourdiwa@gmail.com">Contact</a>
+          <span class="nav-clock">Sriperumbudur <span data-clock></span></span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap page">
+      <h1 class="display page-title">
+        <span class="line-mask"><span>Computer science student,</span></span>
+        <span class="line-mask"><span style="--d: 0.1s">building things that run</span></span>
+      </h1>
+      <p class="role reveal" style="--d: 0.1s">B.E. CSE student at SVCE · Full stack, cloud and applied AI</p>
+
+      <div class="about-layout">
+        <div class="reveal">
+          <div class="image-frame about-portrait">
+            <img src="assets/images/portrait.jpg" alt="Diwakar S" />
+          </div>
+          <ul class="social-row">
+            <li><a class="link-draw" href="https://github.com/diwa-void" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a class="link-draw" href="https://www.linkedin.com/in/diwacse/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="about-lead reveal">I found programming the way most people do: a small problem, a bad first attempt, and the stubbornness to make it work anyway.</p>
+
+          <div class="about-text reveal" style="--d: 0.1s">
+            <p>I am in my second year of B.E. Computer Science at Sri Venkateswara College of Engineering. What I have built so far is one project, TESSERACT, and it taught me more than a semester of lectures: how to serve a model, how to keep a page fast without a framework, how to write the tests that tell you the truth.</p>
+            <p>I like small tools that do one thing properly, code I can read back in six months, and finishing something rather than starting five things. Right now I am looking for an internship where I can work on real software with people who have done it longer than I have.</p>
+          </div>
+
+          <div class="reveal timeline-block" style="--d: 0.15s">
+            <h2 class="eyebrow">Education and experience</h2>
+            <ol class="timeline">
+              <li>
+                <span class="timeline-period">2025 to 2029</span>
+                <span>
+                  <span class="timeline-title">B.E. Computer Science and Engineering</span>
+                  <span class="timeline-detail">Sri Venkateswara College of Engineering, Sriperumbudur</span>
+                </span>
+              </li>
+              <li>
+                <span class="timeline-period">2026 to now</span>
+                <span>
+                  <span class="timeline-title">TESSERACT, personal project</span>
+                  <span class="timeline-detail">Self-hosted AI chat: Colab-hosted models, Cloudflare tunnel, Firebase sync</span>
+                </span>
+              </li>
+              <li>
+                <span class="timeline-period">2025 to now</span>
+                <span>
+                  <span class="timeline-title">Google Developer Program</span>
+                  <span class="timeline-detail">Member since 2025; Google Developers Group on campus</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="stats reveal" style="--d: 0.2s">
+            <div>
+              <p class="display stat-value">2nd</p>
+              <p class="small muted">year, B.E. CSE</p>
+            </div>
+            <div>
+              <p class="display stat-value">1</p>
+              <p class="small muted">project shipped</p>
+            </div>
+            <div>
+              <p class="display stat-value">GDG</p>
+              <p class="small muted">on campus</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="wrap footer-inner">
+        <div class="footer-top">
+          <div>
+            <h2 class="display footer-heading">
+              <span class="line-mask"><span>Let’s make</span></span>
+              <span class="line-mask"><span style="--d: 0.1s">something <em>good</em></span></span>
+            </h2>
+            <div class="reveal footer-actions" style="--d: 0.2s">
+              <a class="mail-button" href="mailto:thisisyourdiwa@gmail.com">thisisyourdiwa@gmail.com <span aria-hidden="true">↗</span></a>
+              <p class="small muted">Open to internships and collaborations</p>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" data-contact-form style="--d: 0.15s">
+            <p class="small muted">Opens your mail app with a draft. Nothing is stored here.</p>
+            <div class="form-row">
+              <input required name="name" placeholder="Your name" autocomplete="name" />
+              <input required type="email" name="email" placeholder="Email" autocomplete="email" />
+            </div>
+            <textarea required name="message" placeholder="A few words about the project" rows="5"></textarea>
+            <button type="submit">Send</button>
+            <p class="form-status small" data-form-status hidden></p>
+          </form>
+        </div>
+
+        <div class="footer-bottom">
+          <ul class="footer-socials">
+            <li><a class="link-draw" href="https://github.com/diwa-void" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a class="link-draw" href="https://www.linkedin.com/in/diwacse/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          </ul>
+          <p class="faint footer-place">Sriperumbudur, <span data-clock></span></p>
+          <p class="faint footer-copy">© <span data-year></span> Diwakar S</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+/* Everything the pages need, in one plain script: no build step, no imports,
+   so the files also work when opened straight from disk. */
+(function () {
+  'use strict'
+
+  var CONTACT_EMAIL = 'thisisyourdiwa@gmail.com'
+  var TIMEZONE = 'Asia/Kolkata'
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  document.documentElement.classList.add('js')
+
+  /* ------------------------------------------------------------ preloader */
+  function preloader() {
+    var el = document.querySelector('[data-preloader]')
+    if (!el) return
+
+    var seen = false
+    try {
+      seen = sessionStorage.getItem('preloaded') === '1'
+    } catch (error) {
+      seen = false
+    }
+
+    if (seen || reduceMotion) {
+      el.parentNode.removeChild(el)
+      return
+    }
+
+    document.body.classList.add('is-locked')
+    var countEl = el.querySelector('[data-count]')
+    var start = null
+    var done = false
+
+    function finish() {
+      if (done) return
+      done = true
+      el.classList.add('is-done')
+      document.body.classList.remove('is-locked')
+      try {
+        sessionStorage.setItem('preloaded', '1')
+      } catch (error) {
+        /* private mode, nothing to remember */
+      }
+      window.setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el)
+      }, 900)
+    }
+
+    function step(now) {
+      if (start === null) start = now
+      var progress = Math.min((now - start) / 1100, 1)
+      var eased = 1 - Math.pow(1 - progress, 3)
+      if (countEl) countEl.textContent = String(Math.round(eased * 100))
+      if (progress < 1) window.requestAnimationFrame(step)
+    }
+
+    window.requestAnimationFrame(step)
+    window.setTimeout(finish, 1500)
+  }
+
+  /* -------------------------------------------------------------- reveals */
+  function reveals() {
+    var items = document.querySelectorAll('.reveal, .line-mask')
+    if (!items.length) return
+
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(items, function (item) {
+        item.classList.add('is-in')
+      })
+      return
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-in')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+
+    Array.prototype.forEach.call(items, function (item) {
+      observer.observe(item)
+    })
+  }
+
+  /* ---------------------------------------------------------------- clock */
+  function clock() {
+    var targets = document.querySelectorAll('[data-clock]')
+    if (!targets.length) return
+
+    var format
+    try {
+      format = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TIMEZONE })
+    } catch (error) {
+      format = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' })
+    }
+
+    function tick() {
+      var time = format.format(new Date())
+      Array.prototype.forEach.call(targets, function (target) {
+        target.textContent = time
+      })
+    }
+
+    tick()
+    window.setInterval(tick, 15000)
+  }
+
+  /* ------------------------------------------------------------------ nav */
+  function nav() {
+    var header = document.querySelector('[data-nav]')
+    if (!header) return
+
+    var last = window.scrollY
+    window.addEventListener(
+      'scroll',
+      function () {
+        var y = window.scrollY
+        header.classList.toggle('is-hidden', y > last && y > 120)
+        last = y
+      },
+      { passive: true },
+    )
+  }
+
+  /* ---------------------------------------------------------- work cards */
+  function workCards() {
+    var cards = document.querySelectorAll('[data-tilt]')
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener('mousemove', function (event) {
+        var rect = card.getBoundingClientRect()
+        card.style.setProperty('--x', event.clientX - rect.left + 'px')
+        card.style.setProperty('--y', event.clientY - rect.top + 'px')
+      })
+      card.addEventListener('mouseenter', function () {
+        card.classList.add('is-hover')
+      })
+      card.addEventListener('mouseleave', function () {
+        card.classList.remove('is-hover')
+      })
+    })
+  }
+
+  /* -------------------------------------------------------- contact form */
+  function contactForm() {
+    var form = document.querySelector('[data-contact-form]')
+    if (!form) return
+
+    var status = form.querySelector('[data-form-status]')
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      var data = new FormData(form)
+      var name = String(data.get('name') || '').trim()
+      var email = String(data.get('email') || '').trim()
+      var message = String(data.get('message') || '').trim()
+
+      if (!name || !email || !message) {
+        if (status) {
+          status.hidden = false
+          status.textContent = 'Fill in your name, email and a line about the project.'
+        }
+        return
+      }
+
+      var subject = 'Hello from ' + name
+      var body = message + '\n\n— ' + name + ' (' + email + ')'
+      window.location.href =
+        'mailto:' +
+        CONTACT_EMAIL +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body)
+
+      if (status) {
+        status.hidden = false
+        status.textContent = 'Your mail app should open with this message ready to send.'
+      }
+    })
+  }
+
+  /* ----------------------------------------------------------------- misc */
+  function year() {
+    var targets = document.querySelectorAll('[data-year]')
+    var value = String(new Date().getFullYear())
+    Array.prototype.forEach.call(targets, function (target) {
+      target.textContent = value
+    })
+  }
+
+  preloader()
+  reveals()
+  clock()
+  nav()
+  workCards()
+  contactForm()
+  year()
+})()
