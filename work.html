@@ -15,7 +15,7 @@
       } catch (error) {}
     </script>
     <title>TESSERACT — DIWAKAR S</title>
-    <meta name="description" content="TESSERACT: a chat app that runs its own open models — SmolVLM2 and Qwen on a free Colab GPU, behind a plain-JavaScript front end." />
+    <meta name="description" content="TESSERACT runs its own open models instead of paying for an API: SmolVLM2 and Qwen on a free Colab GPU, with a front end in plain JavaScript." />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,7 +54,7 @@
         <h1 class="display work-title">
           <span class="line-mask"><span>TESSERACT</span></span>
         </h1>
-        <p class="summary reveal" style="--d: 0.2s">A chat app that runs its own open models instead of renting someone else’s: SmolVLM2 and Qwen on a free Colab GPU, behind a plain-JavaScript front end I wrote from scratch.</p>
+        <p class="summary reveal" style="--d: 0.2s">A chat app that runs its own models instead of renting someone else’s. SmolVLM2 and Qwen on a free Colab GPU, with the front end written in plain JavaScript.</p>
       </div>
 
       <div class="work-cover reveal" style="background: #0b0b0e">
@@ -74,22 +74,22 @@
             </div>
             <div>
               <dt>Role</dt>
-              <dd>Front end, Python backend, Model serving, Testing</dd>
+              <dd>Front end, Python backend, model serving, tests</dd>
             </div>
             <div>
               <dt>Delivered</dt>
-              <dd>Single-page chat UI, FastAPI model server, Automatic web search with sources, Optional Firebase sync, Unit tests, front and back</dd>
+              <dd>Single-page chat UI. A FastAPI model server. Web search with sources. Optional Firebase sync. Tests on both sides.</dd>
             </div>
             <div class="work-link">
-              <a class="link-arrow" href="https://github.com/diwa-void/TESSERACT" target="_blank" rel="noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
+              <a class="link-arrow" href="https://github.com/diwa-void/TESSERACT" target="_blank" rel="noreferrer">See the code on GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </dl>
         </div>
 
         <div class="work-prose">
-          <p class="display work-lead reveal">A chat app that runs its own models, on hardware that costs nothing.</p>
-          <p class="reveal" style="--d: 0.05s">The interface is one page of HTML, CSS and JavaScript — no framework, no bundler, self-hosted fonts. PDFs and DOCX files are parsed in the browser with pdf.js and mammoth, so the document itself never leaves the machine; only the excerpts worth sending go to the model.</p>
-          <p class="reveal" style="--d: 0.1s">On the other side, a single Python file pasted into a Colab cell installs what is missing, loads SmolVLM2-2.2B-Instruct for images and Qwen2.5-3B for text, serves both with FastAPI and opens a Cloudflare tunnel the UI connects to. Answers stream, questions that look time-sensitive trigger a search first and come back with source chips, and attachments stay on the composer for follow-up questions. Chats sync across devices through Firebase under rules that refuse to store a password. The server helpers and the sync logic both have unit tests that run without a GPU or a Firebase project.</p>
+          <p class="display work-lead reveal">One page of JavaScript talking to models I host myself, on a GPU that costs me nothing.</p>
+          <p class="reveal" style="--d: 0.05s">The whole interface is one page of HTML, CSS and JavaScript. No framework, no bundler, fonts served from the same folder. PDFs and Word files are read in the browser with pdf.js and mammoth, so the file never leaves the machine. Only the pieces that matter go to the model.</p>
+          <p class="reveal" style="--d: 0.1s">The other side is one Python file you paste into a Colab cell. It installs what’s missing, loads SmolVLM2-2.2B-Instruct for images and Qwen2.5-3B for text, serves both with FastAPI, and opens a Cloudflare tunnel the page connects to. Replies stream in. Questions that sound time-sensitive go through a search first and come back with sources you can click. Attachments stay in the composer so follow-up questions can use the same file. Chats sync between devices through Firebase, with rules written so a password can never be stored. The server helpers and the sync code have tests that run without a GPU or a Firebase project.</p>
         </div>
       </div>
 
@@ -108,23 +108,23 @@
         <div class="footer-top">
           <div>
             <h2 class="display footer-heading">
-              <span class="line-mask"><span>Let’s make</span></span>
-              <span class="line-mask"><span style="--d: 0.1s">something <em>good</em></span></span>
+              <span class="line-mask"><span>Tell me what</span></span>
+              <span class="line-mask"><span style="--d: 0.1s">you’re <em>building</em></span></span>
             </h2>
             <div class="reveal footer-actions" style="--d: 0.2s">
               <a class="mail-button" href="mailto:thisisyourdiwa@gmail.com">thisisyourdiwa@gmail.com <span aria-hidden="true">↗</span></a>
-              <p class="small muted">Open to internships and collaborations</p>
+              <p class="small muted">Open to internships. Also happy to talk about anything else you’re building.</p>
             </div>
           </div>
 
           <form class="contact-form reveal" data-contact-form style="--d: 0.15s">
-            <p class="small muted">Opens your mail app with a draft. Nothing is stored here.</p>
+            <p class="small muted">This opens a draft in your mail app. Nothing gets saved on this site.</p>
             <div class="form-row">
               <input required name="name" placeholder="Your name" autocomplete="name" />
               <input required type="email" name="email" placeholder="Email" autocomplete="email" />
             </div>
-            <textarea required name="message" placeholder="A few words about the project" rows="5"></textarea>
-            <button type="submit">Send</button>
+            <textarea required name="message" placeholder="What do you have in mind?" rows="5"></textarea>
+            <button type="submit">Open draft</button>
             <p class="form-status small" data-form-status hidden></p>
           </form>
         </div>

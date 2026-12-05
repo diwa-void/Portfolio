@@ -196,7 +196,7 @@
       if (!name || !email || !message) {
         if (status) {
           status.hidden = false
-          status.textContent = 'Fill in your name, email and a line about the project.'
+          status.textContent = 'Add your name, email, and a sentence about what you need.'
         }
         return
       }
@@ -213,7 +213,7 @@
 
       if (status) {
         status.hidden = false
-        status.textContent = 'Your mail app should open with this message ready to send.'
+        status.textContent = 'Your mail app should be opening now with the message filled in.'
       }
     })
   }
