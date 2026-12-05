@@ -883,6 +883,7 @@ html.js .reveal.is-in {
 
 .footer-actions p {
   margin: 0;
+  text-wrap: balance;
 }
 
 .mail-button {
