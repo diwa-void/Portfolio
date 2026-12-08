@@ -206,7 +206,7 @@
     function open(frame) {
       var img = frame.querySelector('img')
       if (!img) return
-      big.src = img.currentSrc || img.src
+      big.src = img.src
       big.alt = img.alt
       opener = frame
       box.classList.add('is-open')
