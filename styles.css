@@ -23,6 +23,7 @@
   --r-control: 14px;
   --r-card: 24px;
   --r-image: 28px;
+  --media-max: 1040px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -650,9 +651,46 @@ html.js .reveal.is-in {
   aspect-ratio: 16 / 9;
 }
 
-/* The featured card shows a closer 4/3 crop so the interface reads at a glance. */
+/* The featured card takes the shape of its picture (4:3), so nothing is cropped.
+   On wide screens it sits beside its title instead of filling the whole row. */
 .work-card--large .work-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
+}
+
+.work-card--large .work-media img {
+  height: auto;
+  object-fit: contain;
+}
+
+.work-blurb {
+  display: none;
+  margin: 8px 0 0;
+  max-width: 24rem;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .work-card--large {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: end;
+  }
+
+  .work-card--large .work-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 0;
+    padding-bottom: 8px;
+  }
+
+  .work-card--large .work-blurb {
+    display: block;
+  }
 }
 
 .work-media img {
@@ -1188,15 +1226,14 @@ html.js .reveal.is-in {
 
 .work-cover {
   margin-top: 48px;
+  max-width: var(--media-max);
   overflow: hidden;
   border-radius: 32px;
-  aspect-ratio: 16 / 9;
 }
 
 .work-cover img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .work-body {
@@ -1248,12 +1285,76 @@ html.js .reveal.is-in {
   display: grid;
   gap: 24px;
   margin-top: 64px;
-  max-width: 1040px;
+  max-width: var(--media-max);
 }
 
 .work-details .image-frame {
-  aspect-ratio: 16 / 9;
   border-radius: var(--r-image);
+}
+
+.work-details .image-frame img {
+  height: auto;
+}
+
+.work-hint {
+  margin: 24px 0 0;
+}
+
+/* Click or tap a project picture to see it larger. */
+[data-zoom] {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: rgb(10 10 12 / 0.94);
+  padding: 64px 16px 24px;
+}
+
+.lightbox.is-open {
+  display: grid;
+}
+
+.lightbox img {
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 88px);
+  border-radius: 16px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 14px;
+  background: rgb(20 20 22 / 0.8);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* On a phone the picture opens wider than the screen and can be panned,
+   so the text inside it is actually readable. */
+@media (max-width: 640px) {
+  .lightbox img {
+    margin: 0;
+    width: 230vw;
+    max-width: none;
+    max-height: none;
+  }
 }
 
 @media (min-width: 640px) {

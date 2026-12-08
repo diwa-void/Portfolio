@@ -179,6 +179,69 @@
     })
   }
 
+  /* ------------------------------------------------------------ lightbox */
+  function lightbox() {
+    var frames = document.querySelectorAll('[data-zoom]')
+    if (!frames.length) return
+
+    var box = document.createElement('div')
+    box.className = 'lightbox'
+    box.setAttribute('role', 'dialog')
+    box.setAttribute('aria-modal', 'true')
+    box.setAttribute('aria-label', 'Picture viewer')
+
+    var big = document.createElement('img')
+    var close = document.createElement('button')
+    close.type = 'button'
+    close.className = 'lightbox-close'
+    close.setAttribute('aria-label', 'Close')
+    close.textContent = '\u00d7'
+
+    box.appendChild(big)
+    box.appendChild(close)
+    document.body.appendChild(box)
+
+    var opener = null
+
+    function open(frame) {
+      var img = frame.querySelector('img')
+      if (!img) return
+      big.src = img.currentSrc || img.src
+      big.alt = img.alt
+      opener = frame
+      box.classList.add('is-open')
+      box.scrollTop = 0
+      box.scrollLeft = 0
+      document.documentElement.style.overflow = 'hidden'
+      close.focus()
+    }
+
+    function shut() {
+      box.classList.remove('is-open')
+      document.documentElement.style.overflow = ''
+      if (opener) opener.focus()
+    }
+
+    Array.prototype.forEach.call(frames, function (frame) {
+      frame.addEventListener('click', function () {
+        open(frame)
+      })
+      frame.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          open(frame)
+        }
+      })
+    })
+
+    box.addEventListener('click', function (event) {
+      if (event.target !== big) shut()
+    })
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && box.classList.contains('is-open')) shut()
+    })
+  }
+
   /* -------------------------------------------------------- contact form */
   function contactForm() {
     var form = document.querySelector('[data-contact-form]')
@@ -233,6 +296,7 @@
   clock()
   nav()
   workCards()
+  lightbox()
   contactForm()
   year()
 })()
